@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>404 — DuckChefs</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try { var t = localStorage.getItem("dc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>  <!-- та же тема, что выбрана на сайте -->
+<style>
+/* Страница показывается по любому неверному адресу, поэтому всё нужное — внутри неё, а ссылки ведут от корня сайта */
+:root { --bg: #FAF8F5; --label: #1C1C1E; --label-2: #6B6B70; --primary: #E8732A; --primary-deep: #CE5E20; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121212; --label: #F2F2F7; --label-2: #A1A1A8; } }
+:root[data-theme="dark"] { --bg: #121212; --label: #F2F2F7; --label-2: #A1A1A8; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: var(--bg); color: var(--label); font: 400 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align: center; }
+.brand { font: 800 28px/1.1 ui-serif, "New York", Georgia, "Times New Roman", serif; color: var(--label); text-decoration: none; }
+.brand span { color: var(--primary); }
+.code { margin: 28px 0 4px; font: 800 14px ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--primary-deep); }
+h1 { font: 800 clamp(34px, 6vw, 52px)/1.1 ui-serif, "New York", Georgia, "Times New Roman", serif; margin-bottom: 14px; text-wrap: balance; }
+p { color: var(--label-2); max-width: 40ch; margin: 0 auto 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; color: #fff; background: linear-gradient(180deg, var(--primary), var(--primary-deep)); font: 800 17px ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-decoration: none; box-shadow: 0 8px 20px rgba(232,115,42,.35); }
+.btn:focus-visible { outline: 3px solid var(--label); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/" aria-label="DuckChefs">Duck<span>Chefs</span></a>
+    <p class="code" data-i18n="eyebrow">Error 404</p>
+    <h1 data-i18n="h1">This page isn’t on the menu.</h1>
+    <p data-i18n="p">The page you’re looking for doesn’t exist or has moved. Let’s head back home.</p>
+    <a class="btn" href="/" data-i18n="btn">Back to the home page</a>
+  </main>
+<script>
+/* Язык: тот, что выбран на сайте; если не выбран — язык браузера (русский или турецкий). Английский берётся из разметки */
+const T = { ru: {"eyebrow": "Ошибка 404", "h1": "Такой страницы нет в меню.", "p": "Страницы, которую ты ищешь, нет — или она переехала. Давай вернёмся на главную.", "btn": "На главную", "title": "404 — DuckChefs"}, tr: {"eyebrow": "Hata 404", "h1": "Bu sayfa menüde yok.", "p": "Aradığın sayfa yok ya da taşınmış. Ana sayfaya dönelim.", "btn": "Ana sayfaya dön", "title": "404 — DuckChefs"} };
+let lang = "en"; try { lang = localStorage.getItem("dc-lang") || (navigator.language || "").slice(0, 2).toLowerCase(); } catch (e) {}
+if (T[lang]) {
+  document.documentElement.lang = lang; document.title = T[lang].title;
+  document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = T[lang][n.dataset.i18n]; });
+}
+</script>
+</body>
+</html>

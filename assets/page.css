@@ -1,0 +1,104 @@
+/* Общие стили отдельных страниц (политика, условия, поддержка). Цвета, шрифты и тени — те же, что на главной */
+:root {
+  --primary: #E8732A;
+  --primary-deep: #CE5E20;
+  --primary-soft: #FFE6CC;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-2: #F2F0EC;
+  --label: #1C1C1E;
+  --label-2: #6B6B70;
+  --separator: #E4E0D9;
+  --logo-ink: #000000;
+  --link: #CE5E20;
+  /* Только системные шрифты: сайт ничего не загружает со сторонних серверов */
+  --f-brand: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --f-ui: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r-m: 16px; --r-l: 20px; --r-xl: 24px;
+  --screen: 20px;
+  --shadow: 0 2px 6px rgba(0,0,0,.06), 0 10px 24px rgba(0,0,0,.08), 0 24px 48px rgba(138,90,43,.08);
+  --highlight: inset 0 1px 0 rgba(255,255,255,.7);
+  color-scheme: light dark;
+}
+/* Тёмная тема: по системе, если человек не выбрал светлую; и при ручном выборе тёмной */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary-soft: #4A3420; --bg: #121212; --surface: #1E1E20; --surface-2: #2A2A2C;
+    --label: #F2F2F7; --label-2: #A1A1A8; --separator: #3A3A3C; --logo-ink: #F2F2F7; --link: #FFB27A;
+    --shadow: 0 2px 6px rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.4), 0 24px 48px rgba(0,0,0,.35);
+    --highlight: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary-soft: #4A3420; --bg: #121212; --surface: #1E1E20; --surface-2: #2A2A2C;
+  --label: #F2F2F7; --label-2: #A1A1A8; --separator: #3A3A3C; --logo-ink: #F2F2F7; --link: #FFB27A;
+  --shadow: 0 2px 6px rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.4), 0 24px 48px rgba(0,0,0,.35);
+  --highlight: inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--label); font: 400 16px/1.65 var(--f-text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 0 var(--screen); }
+
+/* «Перейти к содержимому»: появляется, только когда на ссылку попадает клавиатура */
+.skip { position: absolute; left: 12px; top: -64px; z-index: 100; padding: 10px 18px; border-radius: 999px; background: var(--primary-deep); color: #fff; font: 800 14px var(--f-ui); transition: top .15s; }
+.skip:focus { top: 12px; }
+
+/* Шапка: логотип по центру (ведёт на главную), переключатель языка справа */
+.nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 64px; padding: 8px var(--screen); }
+.nav .logo { grid-column: 2; display: block; line-height: 0; }
+.logo svg { height: clamp(64px, 8vw, 84px); width: auto; display: block; }
+.logo svg path:not([fill]) { fill: var(--logo-ink); }
+.nav-lang { grid-column: 3; justify-self: end; align-self: start; padding-top: 12px; }
+.lang, .themes { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--surface-2); }
+.lang button, .themes button { position: relative; font: 800 12px/1 var(--f-ui); border: 0; background: none; color: var(--label-2); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.lang button::after, .themes button::after { content: ""; position: absolute; inset: -6px -2px; }  /* невидимое увеличение зоны нажатия */
+.lang button[aria-pressed="true"], .themes button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.themes button { padding: 5px 8px; }
+.themes svg { display: block; width: 14px; height: 14px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+/* Ссылка «На главную» над карточкой */
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; font: 800 15px var(--f-ui); color: var(--label-2); }
+.back:hover { color: var(--primary); }
+/* Текст страницы — в одной карточке */
+.page { padding-top: 12px; padding-bottom: 8px; }
+.doc { background: var(--surface); border: 1px solid var(--separator); border-radius: var(--r-xl); box-shadow: var(--shadow), var(--highlight); padding: 40px 36px; overflow-wrap: break-word; }  /* слишком длинные слова и адреса переносятся, а не вылезают за край */
+.doc h1 { font: 800 clamp(30px, 5vw, 44px)/1.1 var(--f-brand); letter-spacing: -.02em; margin-bottom: 10px; text-wrap: balance; }
+.doc .date { font: 700 13px var(--f-ui); color: var(--label-2); margin-bottom: 8px; }
+.doc .lead { font: 500 17px/1.6 var(--f-ui); color: var(--label-2); margin-top: 8px; }
+.doc h2 { font: 800 18px/1.3 var(--f-ui); margin: 28px 0 6px; }
+.doc p, .doc li { color: var(--label-2); }
+.doc p + p { margin-top: 10px; }
+.doc ul { padding-left: 1.2em; }
+.doc li { margin: 4px 0; }
+.doc a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+
+/* Поддержка: блок с почтой и кнопкой */
+.contact { margin: 24px 0 4px; padding: 22px; border-radius: var(--r-l); background: var(--primary-soft); display: grid; gap: 10px; justify-items: start; }
+.contact .addr { font: 800 17px var(--f-ui); color: var(--label); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 999px; font: 800 17px var(--f-ui); color: #fff !important; text-decoration: none !important; background: linear-gradient(180deg, var(--primary), var(--primary-deep)); border: 1px solid rgba(255,255,255,.25); box-shadow: 0 8px 20px rgba(232,115,42,.35); transition: transform .2s; }
+.btn:active { transform: scale(.97); }
+
+/* Подвал: ссылки на страницы, выбор темы */
+footer { padding: 28px 0 44px; font: 600 13px var(--f-ui); color: var(--label-2); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px 18px; flex-wrap: wrap; }
+.flinks { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.flinks a:hover, .flinks a[aria-current="page"] { color: var(--primary); }
+.foot-theme { flex-basis: 100%; display: flex; justify-content: center; margin-top: 6px; }
+
+@media (max-width: 600px) {
+  .nav { grid-template-columns: 1fr; }
+  .nav-lang { grid-column: 1; grid-row: 1; padding-top: 6px; }
+  .nav .logo { grid-column: 1; grid-row: 2; justify-self: center; }
+  .lang button { font-size: 11px; padding: 4px 8px; }
+  .themes button { padding: 4px 7px; }
+  .doc { padding: 28px 20px; border-radius: var(--r-l); }
+  .contact { padding: 18px; }
+  .contact .addr { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
