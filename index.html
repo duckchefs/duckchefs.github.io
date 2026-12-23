@@ -188,9 +188,18 @@ header { position: relative; z-index: 10; background: color-mix(in srgb, var(--b
 .stage > .mascot:first-child { order: 3; justify-content: flex-start; }
 .stage > .hero-phone { order: 2; }
 .stage > .mascot:last-child { order: 1; justify-content: flex-end; }
-.mascot img { width: 100%; max-width: 290px; height: auto; filter: drop-shadow(0 18px 22px rgba(0,0,0,.18)); }
-.stage > .mascot:first-child img { margin-left: -26px; }
-.stage > .mascot:last-child img { margin-right: -26px; }
+/* Маскот и мягкая тень под ним. Тень — готовая картинка (girl_shadow и boy_shadow в images), а не filter: drop-shadow:
+   Safari на iPhone при прокрутке перерисовывает такую тень кусками, и под ногами мигала полоса */
+.duck { display: block; position: relative; isolation: isolate; width: 100%; max-width: 290px; }
+.duck::before { content: ""; position: absolute; z-index: -1; left: -38%; right: -38%; top: -18.67%; bottom: -32%; background: var(--shade) center / 100% 100% no-repeat; pointer-events: none; }
+.duck.girl { --shade: url(images/girl_shadow.webp); --shade-phone: url(images/girl_shadow_phone.webp); }
+.duck.boy { --shade: url(images/boy_shadow.webp); --shade-phone: url(images/boy_shadow_phone.webp); }
+@media (max-width: 860px) { .stage .duck::before { background-image: var(--shade-phone); } }  /* маскоты мельче — тень относительно них шире */
+@media (max-width: 600px) { .chefs .duck::before { background-image: var(--shade-phone); } }
+.duck img { display: block; width: 100%; height: auto; }
+.hero, #chefs { overflow-x: clip; }  /* тень выходит за край экрана — без боковой прокрутки */
+.stage > .mascot:first-child .duck { margin-left: -26px; }
+.stage > .mascot:last-child .duck { margin-right: -26px; }
 .hero-phone { position: relative; z-index: 1; max-height: 400px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 .hero-phone .phone { max-width: none; margin: 0 auto; border-radius: 38px 38px 0 0; }
 .hero-phone .phone img { border-radius: 32px 32px 0 0; }
@@ -230,7 +239,7 @@ header { position: relative; z-index: 10; background: color-mix(in srgb, var(--b
 .chefs p { font-size: 16px; color: var(--label-2); margin-bottom: 12px; max-width: 48ch; }
 .chefs .note { font: 700 13px var(--f-ui); }
 .chefs .duo { display: flex; justify-content: center; gap: 8px; }
-.chefs .duo img { width: 46%; max-width: 240px; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.18)); }
+.chefs .duo .duck { width: 46%; max-width: 240px; }
 .chefs .eyebrow { color: var(--primary-deep); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .chefs .eyebrow { color: #FFB27A; }
@@ -277,8 +286,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .stage { grid-template-columns: 1fr 1fr; }
   .stage > .hero-phone { grid-column: 1 / -1; grid-row: 1; order: 0; width: min(250px, 72%); max-height: 300px; margin: 0 auto; }
   .stage > .mascot { margin-top: -64px; }  /* маскоты «стоят» на растворяющемся низу телефона */
-  .stage .mascot img { max-width: 190px; }
-  .stage > .mascot:first-child img, .stage > .mascot:last-child img { margin: 0; }
+  .stage .duck { max-width: 190px; }
+  .stage > .mascot:first-child .duck, .stage > .mascot:last-child .duck { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -320,13 +329,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <!-- Маскоты лежат в папке images/ рядом с этим файлом (WebP с прозрачностью, 640×960). -->
       <div class="stage">
         <div class="mascot">
-          <img src="images/boy_maskot_light.webp" alt="" width="640" height="960">
+          <span class="duck boy"><img src="images/boy_maskot_light.webp" alt="" width="640" height="960"></span>
         </div>
 <div class="hero-phone rise" style="--d:.44s">
           <div class="phone"><img src="images/en/app_hero.webp" data-shot="hero" alt="DuckChefs app: a recipe with ingredients and steps" data-alt="alt3" width="720" height="1559"></div>
         </div>
         <div class="mascot">
-          <img src="images/girl_maskot_light.webp" alt="" width="640" height="960">
+          <span class="duck girl"><img src="images/girl_maskot_light.webp" alt="" width="640" height="960"></span>
         </div>
       </div>
     </div>
@@ -419,8 +428,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <p class="note" data-i18n="ch_note">New chef recipes will arrive with future app updates.</p>
         </div>
         <div class="duo">
-          <img src="images/girl_maskot_light.webp" alt="" width="640" height="960" loading="lazy">
-          <img src="images/boy_maskot_light.webp" alt="" width="640" height="960" loading="lazy">
+          <span class="duck girl"><img src="images/girl_maskot_light.webp" alt="" width="640" height="960" loading="lazy"></span>
+          <span class="duck boy"><img src="images/boy_maskot_light.webp" alt="" width="640" height="960" loading="lazy"></span>
         </div>
       </div>
     </div>
