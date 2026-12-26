@@ -278,6 +278,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .phone img { display: block; width: 100%; height: auto; border-radius: 26px; }
 /* Три карточки в ряд держатся до ширины 700px (планшеты), на телефоне — в колонку */
 @media (max-width: 700px) { .shots { grid-template-columns: 1fr; } .shot:nth-child(n) { transform: none; } }
+/* Мелкая строка об изображениях блюд сразу под снимками */
+.dish-note { margin: 0 auto 24px; }
 /* Планшет и телефон */
 @media (max-width: 860px) {
   section { padding: 52px 0; }
@@ -355,7 +357,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <p data-i18n="m1_p">Tap “New recipe”, take a photo of the first step and add ingredients or a note. Then the next step, and so on until the dish is ready.</p>
         </article>
         <article class="card shot lift">
-          <div class="phone"><img src="images/en/app_recipe.webp" data-shot="recipe" alt="DuckChefs app: a recipe with ingredients and steps" data-alt="alt3" width="720" height="1559" loading="lazy"></div>
+          <div class="phone"><img src="images/en/app_recipe.webp" data-shot="recipe" alt="DuckChefs app: a recipe step with a photo, time, ingredients and a note" data-alt="alt4" width="720" height="1559" loading="lazy"></div>
           <p class="eyebrow" data-i18n="m2_e">02 / Capture</p>
           <h3 data-i18n="m2_t">Every detail in its place.</h3>
           <p data-i18n="m2_p">Write down amounts (from a pinch to exactly 10 g), servings and your little secrets. Set a time for each step, and the total adds up by itself. Don’t feel like typing? Dictate your note (iOS 26 or later).</p>
@@ -367,6 +369,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <p data-i18n="m3_p">Open the ChefsRecipes tab and cook their dishes as they are, or rewrite them to your taste.</p>
         </article>
       </div>
+      <!-- Об изображениях блюд: та же фраза, что в описании приложения в App Store -->
+      <p class="tm dish-note" data-i18n="dish_note">The images of the dishes in our chefs’ recipes were created or edited with AI, some of them based on photos of our own dishes. The recipes themselves are created and cooked by our chefs.</p>
       <div class="card perks">
         <div class="perk">
           <p class="eyebrow" data-i18n="fe7_e">Search</p>
@@ -510,6 +514,7 @@ const T = {
     alt1: "Приложение DuckChefs: пустая книга рецептов с кнопкой «Новый рецепт»",
     alt2: "Приложение DuckChefs: ChefsRecipes в тёмной теме",
     alt3: "Приложение DuckChefs: рецепт с ингредиентами и шагами",
+    alt4: "Приложение DuckChefs: шаг рецепта с фото, временем, ингредиентами и заметкой",
     m1_e: "01 / Начни",
     m1_t: "Твоя книга рецептов.",
     m1_p: "Нажми «Новый рецепт», сними первый шаг и впиши ингредиенты или заметку. Потом следующий шаг — и так до готового блюда.",
@@ -519,6 +524,7 @@ const T = {
     m3_e: "03 / Вдохновляйся",
     m3_t: "Рецепты от наших шефов.",
     m3_p: "Открой вкладку ChefsRecipes и готовь их блюда как есть — или перепиши под себя.",
+    dish_note: "Изображения блюд в рецептах наших шефов созданы или изменены с помощью ИИ, часть — на основе фото наших блюд. Сами рецепты придумывают и готовят наши шефы.",
     hero_pill: "Приложение для рецептов на iPhone", 
     fin_contact: "Есть вопросы? Напиши в поддержку",
                 theme_label: "Тема", theme_light: "Светлая тема", theme_dark: "Тёмная тема",
@@ -575,6 +581,7 @@ const T = {
     alt1: "DuckChefs uygulaması: “Yeni tarif” düğmesiyle boş bir tarif kitabı",
     alt2: "DuckChefs uygulaması: koyu temada ChefsRecipes",
     alt3: "DuckChefs uygulaması: malzemeleri ve adımlarıyla bir tarif",
+    alt4: "DuckChefs uygulaması: fotoğrafı, süresi, malzemeleri ve notuyla bir tarif adımı",
     m1_e: "01 / Başla",
     m1_t: "Kendi tarif kitabın.",
     m1_p: "“Yeni tarif”e dokun, ilk adımın fotoğrafını çek, malzemeleri ya da bir not ekle. Sonra bir sonraki adım; yemek hazır olana kadar böyle devam et.",
@@ -584,6 +591,7 @@ const T = {
     m3_e: "03 / İlham al",
     m3_t: "Şeflerimizden tarifler.",
     m3_p: "ChefsRecipes sekmesini aç; yemeklerini olduğu gibi pişir ya da kendine göre değiştir.",
+    dish_note: "Şeflerimizin tariflerindeki yemek görselleri yapay zekâ ile oluşturuldu veya düzenlendi; bir kısmı kendi yemeklerimizin fotoğraflarından yola çıkılarak hazırlandı. Tarifleri ise şeflerimiz kendileri tasarlar ve pişirir.",
     hero_pill: "iPhone için tarif uygulaması",
     fin_contact: "Soruların mı var? Desteğe yaz",
     theme_label: "Tema",
