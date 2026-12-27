@@ -1,10 +1,10 @@
 /* Общий скрипт отдельных страниц (политика, условия, поддержка): язык, тема, почта и даты.
    Сайт ничего не собирает и никуда не отправляет: выбор языка и темы хранится только в браузере человека. */
 
-/* Настройки — меняются только здесь */
+/* Настройки. Почта и даты вписаны и в сами страницы (их видно, даже если этот файл не загрузился) — менять вместе */
 const CONFIG = {
   email: "duckchefs.support@gmail.com",  /* почта поддержки */
-  policyDate: "2026-12-25",              /* дата вступления в силу политики (ГГГГ-ММ-ДД): поставить день публикации */
+  policyDate: "2026-12-27",              /* дата вступления в силу политики (ГГГГ-ММ-ДД): поставить день публикации */
   termsDate: "2026-12-26"                /* дата вступления в силу условий использования */
 };
 
@@ -20,10 +20,10 @@ const root = document.documentElement;
 const langs = $$("article[lang]").map(a => a.lang);  /* языки, на которых есть эта страница */
 
 /* Язык: ?lang=… в адресе (так может открывать приложение) → выбранный на сайте → язык браузера → английский */
+const asked = new URLSearchParams(location.search).get("lang");
 function startLang() {
   let saved = null;
   try { saved = localStorage.getItem("dc-lang"); } catch (e) {}
-  const asked = new URLSearchParams(location.search).get("lang");
   const browser = (navigator.language || "").slice(0, 2).toLowerCase();
   return [asked, saved, browser].find(l => langs.includes(l)) || "en";
 }
@@ -48,7 +48,7 @@ $$("[data-email]").forEach(a => {
   if (!a.classList.contains("btn")) a.replaceChildren(mailUser + "@", document.createElement("wbr"), mailDomain);
 });
 $$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
-setLang(startLang(), false);
+setLang(startLang(), langs.includes(asked));  /* язык из ссылки запоминаем, чтобы и следующие страницы открылись на нём */
 
 /* Тема: по умолчанию как в системе; выбор человека запоминается только в его браузере */
 const systemDark = matchMedia("(prefers-color-scheme: dark)");

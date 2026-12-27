@@ -633,14 +633,15 @@ function setLang(lang, remember) {
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 /* Язык при открытии — как на остальных страницах: ?lang=… в адресе → выбранный на сайте → язык браузера → английский */
+const langs = Object.keys(T);
+const asked = new URLSearchParams(location.search).get("lang");
 function startLang() {
   let saved = null;
   try { saved = localStorage.getItem("dc-lang"); } catch (e) {}
-  const asked = new URLSearchParams(location.search).get("lang");
   const browser = (navigator.language || "").slice(0, 2).toLowerCase();
-  return [asked, saved, browser].find(l => l === "en" || l === "ru" || l === "tr") || "en";
+  return [asked, saved, browser].find(l => langs.includes(l)) || "en";
 }
-setLang(startLang(), false);
+setLang(startLang(), langs.includes(asked));  /* язык из ссылки запоминаем, чтобы и следующие страницы открылись на нём */
 /* Тема: по умолчанию как в системе; выбор человека запоминается только в его браузере и никуда не отправляется */
 const root = document.documentElement, systemDark = matchMedia("(prefers-color-scheme: dark)");
 function shownTheme() { return root.dataset.theme || (systemDark.matches ? "dark" : "light"); }
