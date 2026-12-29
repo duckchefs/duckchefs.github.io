@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DuckChefs — Your Recipe Book for iPhone</title>
-<meta name="description" content="DuckChefs is a little kitchen companion for iPhone: photograph every cooking step, save your recipes and make them yours. Coming soon to the App Store.">
+<meta name="description" content="DuckChefs is a little kitchen companion for iPhone: photograph every cooking step, save your recipes and make them yours. Now on the App Store.">
 <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DuckChefs">
 <meta property="og:title" content="DuckChefs — Your Recipe Book for iPhone">
-<meta property="og:description" content="DuckChefs is a little kitchen companion for iPhone: photograph every cooking step, save your recipes and make them yours. Coming soon to the App Store.">
+<meta property="og:description" content="DuckChefs is a little kitchen companion for iPhone: photograph every cooking step, save your recipes and make them yours. Now on the App Store.">
 <meta property="og:url" content="https://duckchefs.github.io/">
 <meta property="og:image" content="https://duckchefs.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DuckChefs logo with two duck chef mascots">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Полоска «Открыть в App Store» вверху Safari на iPhone: её рисует сам Safari, сайт ничего не загружает и не собирает -->
+<meta name="apple-itunes-app" content="app-id=6846375846">
 <link rel="canonical" href="https://duckchefs.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -155,8 +157,11 @@ header { position: relative; z-index: 10; background: color-mix(in srgb, var(--b
 @media (max-width: 600px) { .hero { padding-top: 8px; } }
 .hero .app-title { max-width: 16ch; margin: 0 auto 20px; text-wrap: balance; }
 .hero .lead { margin: 0 auto 32px; }
-.meta { margin-top: 18px; font: 800 15px var(--f-ui); color: var(--label); }  /* без text-transform: «App Store» и «iPhone» заглавными не пишут */
-.req { margin-top: 4px; font: 600 14px var(--f-ui); color: var(--label-2); }
+/* Официальный значок App Store. По правилам Apple: файл не изменять, не наклонять и не анимировать, значок на странице один,
+   высота не меньше 40px, вокруг свободно не меньше четверти высоты. Ширина у каждого языка своя, поэтому задана только высота */
+.badge { display: table; margin: 32px auto 0; border-radius: 9px; }
+.badge img { display: block; height: 54px; width: auto; }
+.req { margin-top: 16px; font: 600 14px var(--f-ui); color: var(--label-2); }
 /* Мягкое свечение за первым экраном */
 .hero { position: relative; }
 .hero::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -70px; height: 640px; pointer-events: none;
@@ -254,7 +259,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 /* Ссылка «перейти к содержимому»: появляется, только когда на неё попадает клавиатура */
 .skip { position: absolute; left: 12px; top: -64px; z-index: 100; padding: 10px 18px; border-radius: 999px; background: var(--primary-deep); color: #fff; font: 800 14px var(--f-ui); transition: top .15s; }
 .skip:focus { top: 12px; }
-/* Плашка «Скоро» */
+/* Плашка-подпись над заголовком первого экрана */
 .soon { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-deep); font: 800 14px var(--f-ui); }
 .soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
 @media (prefers-color-scheme: dark) {
@@ -326,7 +331,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="cta-row rise" style="--d:.24s">
         <a class="btn primary shine" href="#how" data-i18n="cta">See how it works ↓</a>
       </div>
-      <p class="meta rise" style="--d:.3s" data-i18n="meta">Coming soon to the App Store</p>
+      <!-- Значок скачан с developer.apple.com/app-store/marketing/guidelines; свой файл у каждого языка: images/en|ru|tr/app_store_badge.svg -->
+      <a class="badge" href="https://apps.apple.com/app/id6846375846"><img src="images/en/app_store_badge.svg" data-badge data-alt="badge_alt" alt="Download on the App Store" width="162" height="54"></a>
       <p class="req rise" style="--d:.34s" data-i18n="req">For iPhone with iOS 18 or later</p>
       <!-- Маскоты лежат в папке images/ рядом с этим файлом (WebP с прозрачностью, 640×960). -->
       <div class="stage">
@@ -443,10 +449,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <p class="eyebrow" data-i18n="fin_e">Your next chapter in the kitchen</p>
       <h2 data-i18n="fin_h2">Something good is cooking.</h2>
       <p class="lead" data-i18n="fin_p">Your recipes, your rhythm, your little kitchen companion.</p>
-      <!-- Пока приложения нет в App Store, вместо кнопки скачивания — плашка «Скоро». Сайт ничего не собирает: никаких форм и полей ввода.
-           Когда приложение выйдет: замени плашку .soon на официальный значок Apple «Download on the App Store»
-           (по правилам Apple, значок берётся с developer.apple.com/app-store/marketing/guidelines) со ссылкой https://apps.apple.com/app/id6846375846 -->
-      <p class="soon" data-i18n="fin_btn">Coming soon to the App Store</p>
+      <!-- Здесь обычная кнопка, а не второй значок: на одной странице Apple разрешает один значок. Сайт ничего не собирает: никаких форм и полей ввода. -->
+      <a class="btn primary" href="https://apps.apple.com/app/id6846375846" data-i18n="fin_btn">Open in the App Store</a>
       <a class="more" href="support/index.html" data-i18n="fin_contact">Questions? Contact support</a>
     </div>
   </section>
@@ -466,7 +470,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" data-aria="theme_dark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
     </div>
-    <p class="tm" data-i18n="tm_note">iPhone is a trademark of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions.</p>
+    <p class="tm" data-i18n="tm_note">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions.</p>
   </div>
 </footer>
 <script>
@@ -476,14 +480,14 @@ const T = {
   ru: {
     h1: "Вкусная еда. <br><span class=\"grad\">Твоя история.</span>",
     hero_sub: "Снимай каждый шаг, записывай мелочи и храни любимые блюда — свои и от наших шефов.",
-    cta: "Смотри, как это работает ↓", meta: "Скоро в App Store", req: "Для iPhone с iOS 18 и новее",
+    cta: "Смотри, как это работает ↓", badge_alt: "Загрузите в App Store", req: "Для iPhone с iOS 18 и новее",
     how_eyebrow: "Шаг за шагом", how_h2: "Готовь. Записывай. Храни.",
     ch_e: "Два шефа. Одна любовь к еде.", ch_h2: "Из нашей кухни — в твою.",
     ch_p: "Рядом с твоими рецептами — блюда наших шефов: они расписаны по шагам и созданы, чтобы их готовили снова и снова.",
     ch_note: "Новые рецепты шефов будут появляться с обновлениями приложения.",
     fin_e: "Твоя следующая глава на кухне", fin_h2: "Что-то вкусное уже готовится.",
     fin_p: "Твои рецепты, твой ритм, твой маленький кухонный помощник.",
-    fin_btn: "Скоро в App Store", foot: "Сделано с любовью к кулинарии.",
+    fin_btn: "Открыть в App Store", foot: "Сделано с любовью к кулинарии.",
     fe4_e: "Делись",
     fe4_t: "Отправь рецепт другу.",
     fe4_p: "Рецепт со всеми фото — в одном файле. Друг откроет его в DuckChefs и сможет сам добавить в свою книгу.",
@@ -528,17 +532,17 @@ const T = {
     hero_pill: "Приложение для рецептов на iPhone", 
     fin_contact: "Есть вопросы? Напиши в поддержку",
                 theme_label: "Тема", theme_light: "Светлая тема", theme_dark: "Тёмная тема",
-    tm_note: "iPhone — товарный знак Apple Inc., зарегистрированный в США и других странах и регионах. App Store — знак обслуживания Apple Inc., зарегистрированный в США и других странах и регионах.",
+    tm_note: "Apple, логотип Apple и iPhone — товарные знаки Apple Inc., зарегистрированные в США и других странах и регионах. App Store — знак обслуживания Apple Inc., зарегистрированный в США и других странах и регионах.",
     skip: "Перейти к содержимому",
     lang_label: "Язык",
-    meta_desc: "DuckChefs — маленький кухонный помощник для iPhone: снимай каждый шаг, сохраняй рецепты и делай их своими. Скоро в App Store.",
+    meta_desc: "DuckChefs — маленький кухонный помощник для iPhone: снимай каждый шаг, сохраняй рецепты и делай их своими. Уже в App Store.",
     f_priv: "Политика конфиденциальности", f_terms: "Условия использования", f_contact: "Поддержка",
   },
   tr: {
     h1: "Lezzetli yemek. <br><span class=\"grad\">Senin hikâyen.</span>",
     hero_sub: "Her adımı fotoğrafla, her ayrıntıyı not al, sevdiğin yemekleri sakla — kendi tariflerini ve şeflerimizinkileri.",
     cta: "Nasıl çalıştığını gör ↓",
-    meta: "Yakında App Store’da",
+    badge_alt: "App Store’dan indirin",
     req: "iOS 18 ve sonrası yüklü iPhone’lar için",
     how_eyebrow: "Adım adım",
     how_h2: "Pişir. Kaydet. Sakla.",
@@ -549,7 +553,7 @@ const T = {
     fin_e: "Mutfakta yeni bir sayfa",
     fin_h2: "Güzel bir şeyler pişiyor.",
     fin_p: "Senin tariflerin, senin ritmin, küçük mutfak yardımcın.",
-    fin_btn: "Yakında App Store’da",
+    fin_btn: "App Store’da aç",
     foot: "Yemek yapma sevgisiyle hazırlandı.",
     fe4_e: "Paylaş",
     fe4_t: "Tarifi bir arkadaşına gönder.",
@@ -597,9 +601,9 @@ const T = {
     theme_label: "Tema",
     theme_light: "Açık tema",
     theme_dark: "Koyu tema",
-    tm_note: "iPhone, Apple Inc.’in ABD’de ve diğer ülke ve bölgelerde tescilli ticari markasıdır. App Store, Apple Inc.’in ABD’de ve diğer ülke ve bölgelerde tescilli hizmet markasıdır.",
+    tm_note: "Apple, Apple logosu ve iPhone, Apple Inc.’in ABD’de ve diğer ülke ve bölgelerde tescilli ticari markalarıdır. App Store, Apple Inc.’in ABD’de ve diğer ülke ve bölgelerde tescilli hizmet markasıdır.",
     skip: "İçeriğe geç",
-    meta_desc: "DuckChefs, iPhone için küçük bir mutfak yardımcısı: her pişirme adımını fotoğrafla, tariflerini kaydet ve onları kendine göre uyarla. Yakında App Store’da.",
+    meta_desc: "DuckChefs, iPhone için küçük bir mutfak yardımcısı: her pişirme adımını fotoğrafla, tariflerini kaydet ve onları kendine göre uyarla. Artık App Store’da.",
     f_priv: "Gizlilik Politikası",
     f_terms: "Kullanım Koşulları",
     f_contact: "Destek",
@@ -617,6 +621,10 @@ const TITLES = { en: "DuckChefs — Your Recipe Book for iPhone", ru: "DuckChefs
 function setShots(lang) {
   $$("[data-shot]").forEach(e => {
     const src = `images/${lang}/app_${e.dataset.shot}.webp`;
+    if (e.getAttribute("src") !== src) e.src = src;
+  });
+  $$("[data-badge]").forEach(e => {  /* значок App Store на языке страницы */
+    const src = `images/${lang}/app_store_badge.svg`;
     if (e.getAttribute("src") !== src) e.src = src;
   });
 }
